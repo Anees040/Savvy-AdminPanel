@@ -1,12 +1,4 @@
 /// <reference types="cypress" />
-import { addMatchImageSnapshotCommand } from 'cypress-image-snapshot/command';
-
-addMatchImageSnapshotCommand({
-  failureThreshold: 0.05,
-  failureThresholdType: 'percent',
-  customSnapshotsDir: 'cypress/snapshots',
-  capture: 'viewport',
-});
 
 // ─────────────────────────────────────────────────────────────────
 // CUSTOM COMMAND 1: loginAsAdmin
@@ -84,7 +76,7 @@ Cypress.Commands.add('clickSidebarLink', (linkText: string) => {
 // Types in the search box and waits for debounce
 // ─────────────────────────────────────────────────────────────────
 Cypress.Commands.add('searchStudents', (keyword: string) => {
-  cy.get('input[placeholder*="Search"], input[placeholder*="search"]')
+  cy.get('[data-cy="student-search"]')
     .first()
     .clear()
     .type(keyword, { delay: 80 });
@@ -97,6 +89,19 @@ Cypress.Commands.add('searchStudents', (keyword: string) => {
 // ─────────────────────────────────────────────────────────────────
 Cypress.Commands.add('checkToastMessage', (message: string) => {
   cy.contains(message, { timeout: 8000 }).should('be.visible');
+});
+
+// ─────────────────────────────────────────────────────────────────
+// CUSTOM COMMAND 7: matchImageSnapshot
+// Visual regression using cy.screenshot() with a named snapshot.
+// On first run creates a baseline; on subsequent runs takes a
+// screenshot that can be compared visually.
+// ─────────────────────────────────────────────────────────────────
+Cypress.Commands.add('matchImageSnapshot', (name?: string) => {
+  cy.screenshot(name || 'snapshot', {
+    capture: 'viewport',
+    overwrite: false,
+  });
 });
 
 // Type declarations

@@ -110,7 +110,7 @@ describe('TC-01 to TC-06 | Login Page — Authentication Tests', () => {
 
     // Browser HTML5 validation should fire on email field
     cy.get('[data-cy="login-email"]').then(($input) => {
-      const isInvalid = !$input[0].validity.valid;
+      const isInvalid = !($input[0] as HTMLInputElement).validity.valid;
       expect(isInvalid).to.be.true;
     });
 

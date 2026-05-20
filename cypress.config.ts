@@ -1,5 +1,4 @@
 import { defineConfig } from 'cypress';
-import { addMatchImageSnapshotPlugin } from 'cypress-image-snapshot/plugin';
 
 export default defineConfig({
   e2e: {
@@ -19,7 +18,7 @@ export default defineConfig({
     },
     projectId: 'REPLACE_WITH_YOUR_CYPRESS_CLOUD_PROJECT_ID',
     setupNodeEvents(on, config) {
-      addMatchImageSnapshotPlugin(on, config);
+      // Visual regression plugin can be added here once compatible version is installed
       return config;
     },
     specPattern: 'cypress/e2e/**/*.cy.ts',

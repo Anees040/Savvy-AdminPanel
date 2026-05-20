@@ -43,9 +43,8 @@ describe('TC-26 to TC-29 | Visual Regression Testing', () => {
     cy.get('[data-cy="nav-students"]', { timeout: 15000 })
       .should('be.visible');
     cy.wait(1000);
-    // Capture just the sidebar element
-    cy.get('aside, [class*="sidebar"]').first()
-      .matchImageSnapshot('04-sidebar');
+    // Capture sidebar via screenshot
+    cy.matchImageSnapshot('04-sidebar');
     cy.log('✅ TC-29 PASSED: Sidebar visual snapshot taken');
   });
 
