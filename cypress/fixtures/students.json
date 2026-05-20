@@ -4,7 +4,7 @@
     "contact": "03001234599",
     "guardianName": "Cypress Guardian",
     "gender": "Male",
-    "feesStatus": "paid",
+    "feesStatus": "unpaid",
     "notes": "Added by Cypress automation test"
   },
   "searchKeywords": ["Ahmed", "Fatima", "Grade", "S-", "Khan"],
