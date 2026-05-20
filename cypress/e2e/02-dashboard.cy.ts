@@ -18,9 +18,7 @@ describe('TC-07 to TC-11 | Dashboard — Stats, Charts, API Tests', () => {
       .should('be.visible')
       .invoke('text')
       .then((text) => {
-        cy.log(`Total Students card text: ${text}`);
-        // Card should exist and have some content
-        expect(text.trim().length).to.be.greaterThan(0);
+        expect(Number(text)).to.be.at.least(0);
       });
 
     cy.get('[data-cy="stat-paid"]').should('be.visible');

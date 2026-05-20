@@ -51,7 +51,8 @@ Cypress.Commands.add('navigateTo', (path: string) => {
 // ─────────────────────────────────────────────────────────────────
 Cypress.Commands.add('verifyPageLoaded', (expectedText: string) => {
   cy.document().its('readyState').should('eq', 'complete');
-  cy.contains(expectedText, { timeout: 15000 }).should('be.visible');
+  // Match text specifically inside main to avoid hidden mobile headers
+  cy.get('main').contains(expectedText, { timeout: 15000 }).should('be.visible');
 });
 
 // ─────────────────────────────────────────────────────────────────
