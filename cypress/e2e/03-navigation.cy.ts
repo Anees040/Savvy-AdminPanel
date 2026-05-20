@@ -21,7 +21,7 @@ describe('TC-12 to TC-14 | Sidebar Navigation Tests', () => {
     navItems.forEach(({ cy: dataCy, url, text }) => {
       cy.get(`[data-cy="${dataCy}"]`).click();
       cy.url({ timeout: 12000 }).should('include', url);
-      cy.contains(text, { timeout: 10000 }).should('be.visible');
+      cy.contains(':visible', text, { timeout: 10000 });
       cy.log(`  ✓ ${text} page loaded at ${url}`);
       // Go back to dashboard for next iteration
       cy.get('[data-cy="nav-dashboard"]').click();

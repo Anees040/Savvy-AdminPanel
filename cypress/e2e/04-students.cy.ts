@@ -2,6 +2,22 @@
 
 describe('TC-15 to TC-20 | Students Page — CRUD and Filters', () => {
 
+  before(() => {
+    cy.loginAsAdmin();
+    cy.visit('/classes');
+    cy.get('body').then($body => {
+      // Check if there are any existing classes
+      if ($body.find('[data-cy="class-card"]').length === 0) {
+        cy.log('No classes found. Creating a default class for student tests...');
+        cy.get('[data-cy="add-class-btn"]').click();
+        cy.get('[data-cy="class-name-input"]').type('Grade 10');
+        cy.get('[data-cy="class-section-input"]').type('A');
+        cy.get('[data-cy="save-class-btn"]').click();
+        cy.wait(2000);
+      }
+    });
+  });
+
   beforeEach(() => {
     cy.loginAsAdmin();
     cy.visit('/students');
