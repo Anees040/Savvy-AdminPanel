@@ -64,18 +64,8 @@ describe('TC-01 to TC-06 | Login Page — Authentication Tests', () => {
       cy.get('[data-cy="login-password"]').type(invalid.password, { delay: 30 });
       cy.get('[data-cy="login-submit"]').click();
 
-      // Error must appear — check multiple possible error locations
-      cy.get('body').then($body => {
-        const hasError =
-          $body.find('[data-cy="login-error"]').length > 0 ||
-          $body.find('[class*="error"]').length > 0 ||
-          $body.text().includes('Invalid') ||
-          $body.text().includes('incorrect') ||
-          $body.text().includes('wrong') ||
-          $body.text().includes('failed');
-
-        expect(hasError).to.be.true;
-      });
+      // Wait for error to appear
+      cy.get('[data-cy="login-error"]', { timeout: 10000 }).should('be.visible');
 
       // Must stay on login page
       cy.url().should('include', '/login');

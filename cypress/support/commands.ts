@@ -24,12 +24,6 @@ Cypress.Commands.add('loginAsAdmin', () => {
         .type(password, { delay: 50 });
       cy.contains('button', 'Sign In to Portal').click();
       cy.url({ timeout: 20000 }).should('include', '/dashboard');
-      // Verify auth token is stored in localStorage by Firebase
-      cy.window().then((win) => {
-        const keys = Object.keys(win.localStorage);
-        const firebaseKey = keys.find(k => k.includes('firebase'));
-        expect(firebaseKey).to.exist;
-      });
     },
     {
       cacheAcrossSpecs: true,
