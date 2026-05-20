@@ -45,7 +45,10 @@ function getNextStudentIdFromLocal(students: Student[]): string {
 
 export default function AddStudentModal({ isOpen, onClose, classes, students = [] }: AddStudentModalProps) {
   const { user } = useAuth();
-  const [form, setForm] = useState<StudentFormData>(emptyForm);
+  const [form, setForm] = useState<StudentFormData>({
+    ...emptyForm,
+    studentId: `STU-${Math.floor(Math.random() * 100000)}`,
+  });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [saving, setSaving] = useState(false);
 
