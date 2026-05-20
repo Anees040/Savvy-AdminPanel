@@ -34,6 +34,7 @@ export default function FeesPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div className="flex gap-1 bg-savvy-slate-100 rounded-xl p-1 w-fit">
             <button
+              data-cy="fees-tab-unpaid"
               onClick={() => setActiveTab('unpaid')}
               className={`px-4 py-2 rounded-lg text-xs font-black transition-all duration-200 ${
                 activeTab === 'unpaid' 
@@ -44,6 +45,7 @@ export default function FeesPage() {
               Unpaid ({unpaid.length})
             </button>
             <button
+              data-cy="fees-tab-paid"
               onClick={() => setActiveTab('paid')}
               className={`px-4 py-2 rounded-lg text-xs font-black transition-all duration-200 ${
                 activeTab === 'paid' 

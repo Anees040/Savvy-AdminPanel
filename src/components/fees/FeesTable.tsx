@@ -57,6 +57,7 @@ export default function FeesTable({ students, type, classes }: FeesTableProps) {
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-savvy-slate-400" />
           <input
+            data-cy="fees-search"
             type="text"
             placeholder="Search by name or ID..."
             value={searchInput}
@@ -104,6 +105,7 @@ export default function FeesTable({ students, type, classes }: FeesTableProps) {
                   <td className="py-3 px-4 text-xs text-savvy-slate-600 font-mono">{s.contact}</td>
                   <td className="py-3 px-4">
                     <Button
+                      data-cy={type === 'unpaid' ? 'mark-paid-btn' : 'mark-unpaid-btn'}
                       variant={type === 'unpaid' ? 'savvy' : 'danger'}
                       className="text-[10px] py-1 px-3 min-w-[100px]"
                       loading={loadingId === s.id}

@@ -54,6 +54,7 @@ export default function StudentFilters({
         <div className="relative flex-1 group">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4.5 w-4.5 text-savvy-slate-400 group-focus-within:text-savvy-blue transition-colors" />
           <input
+            data-cy="student-search"
             type="text"
             placeholder="Search students by name, ID, or guardian..."
             value={search}
@@ -94,6 +95,7 @@ export default function StudentFilters({
           <div className="space-y-1.5">
             <label className="text-[10px] font-black text-savvy-slate-400 uppercase tracking-[0.15em] ml-1">Class Level</label>
             <Select
+              data-cy="filter-class"
               value={classFilter}
               onChange={(e) => onClassFilterChange(e.target.value)}
               options={classOptions}
@@ -102,6 +104,7 @@ export default function StudentFilters({
           <div className="space-y-1.5">
             <label className="text-[10px] font-black text-savvy-slate-400 uppercase tracking-[0.15em] ml-1">Fees Status</label>
             <Select
+              data-cy="filter-fees"
               value={feesFilter}
               onChange={(e) => onFeesFilterChange(e.target.value)}
               options={[
@@ -114,6 +117,7 @@ export default function StudentFilters({
           <div className="space-y-1.5">
             <label className="text-[10px] font-black text-savvy-slate-400 uppercase tracking-[0.15em] ml-1">Gender</label>
             <Select
+              data-cy="filter-gender"
               value={genderFilter}
               onChange={(e) => onGenderFilterChange(e.target.value)}
               options={[

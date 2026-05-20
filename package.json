@@ -6,7 +6,18 @@
     "dev": "next dev --webpack",
     "build": "next build --webpack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "cy:headed": "cypress run --headed --no-exit",
+    "cy:login": "cypress run --spec cypress/e2e/01-login.cy.ts",
+    "cy:dash": "cypress run --spec cypress/e2e/02-dashboard.cy.ts",
+    "cy:nav": "cypress run --spec cypress/e2e/03-navigation.cy.ts",
+    "cy:students": "cypress run --spec cypress/e2e/04-students.cy.ts",
+    "cy:other": "cypress run --spec cypress/e2e/05-classes-fees-settings.cy.ts",
+    "cy:visual": "cypress run --spec cypress/e2e/06-visual-regression.cy.ts",
+    "cy:studio": "cypress run --spec cypress/e2e/07-studio-generated.cy.ts",
+    "cy:record": "cypress run --record --key REPLACE_WITH_CYPRESS_CLOUD_KEY"
   },
   "dependencies": {
     "@radix-ui/react-icons": "^1.3.2",

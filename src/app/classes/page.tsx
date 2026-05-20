@@ -42,6 +42,7 @@ export default function ClassesPage() {
         </div>
         <Button 
           variant="primary" 
+          data-cy="add-class-btn"
           onClick={() => setShowAddModal(true)}
           className="bg-savvy-blue hover:bg-savvy-blue-dark text-white font-bold py-3.5 px-8 rounded-2xl shadow-xl shadow-savvy-blue/20 transition-all hover:-translate-y-1 active:scale-95 flex items-center gap-2"
         >

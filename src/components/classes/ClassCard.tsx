@@ -16,7 +16,7 @@ export default function ClassCard({ cls, students, onDelete }: ClassCardProps) {
   const unpaidCount = classStudents.length - paidCount;
 
   return (
-    <div className="bg-white rounded-[2.5rem] p-8 border border-savvy-slate-100 shadow-xl shadow-savvy-slate-200/50 hover-card group">
+    <div data-cy="class-card" className="bg-white rounded-[2.5rem] p-8 border border-savvy-slate-100 shadow-xl shadow-savvy-slate-200/50 hover-card group">
       <div className="flex justify-between items-start mb-6">
         <div className="bg-savvy-blue/5 p-4 rounded-2xl group-hover:bg-savvy-blue transition-colors duration-300">
           <Users className="h-6 w-6 text-savvy-blue group-hover:text-savvy-yellow" />

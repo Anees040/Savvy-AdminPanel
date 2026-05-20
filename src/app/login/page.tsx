@@ -82,7 +82,7 @@ export default function LoginPage() {
 
             <form onSubmit={handleLogin} className="space-y-5">
               {error && (
-                <div className="bg-rose-50 border border-rose-100 text-rose-600 p-4 rounded-xl text-xs font-medium animate-shake">
+                <div data-cy="login-error" className="bg-rose-50 border border-rose-100 text-rose-600 p-4 rounded-xl text-xs font-medium animate-shake">
                   {error}
                 </div>
               )}
@@ -90,6 +90,7 @@ export default function LoginPage() {
               <div className="space-y-1.5">
                 <label className="text-xs font-bold text-savvy-slate-500 uppercase tracking-wider ml-1">Email Address</label>
                 <input
+                  data-cy="login-email"
                   type="email"
                   required
                   value={email}
@@ -103,6 +104,7 @@ export default function LoginPage() {
                 <label className="text-xs font-bold text-savvy-slate-500 uppercase tracking-wider ml-1">Password</label>
                 <div className="relative">
                   <input
+                    data-cy="login-password"
                     type={showPassword ? 'text' : 'password'}
                     required
                     value={password}
@@ -121,6 +123,7 @@ export default function LoginPage() {
               </div>
 
               <button
+                data-cy="login-submit"
                 type="submit"
                 disabled={loading}
                 className="w-full flex items-center justify-center gap-2 rounded-xl bg-savvy-blue px-4 py-4 text-white font-bold hover:bg-savvy-blue-dark shadow-lg shadow-blue-900/10 active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed group mt-2"

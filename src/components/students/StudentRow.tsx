@@ -16,7 +16,7 @@ function StudentRow({ student, index, onEdit, onArchive }: StudentRowProps) {
   const isPaid = student.feesStatus === 'paid';
   
   return (
-    <tr className="group hover:bg-savvy-slate-50 transition-all duration-200">
+    <tr data-cy="student-row" className="group hover:bg-savvy-slate-50 transition-all duration-200">
       <td className="py-3.5 px-6">
         <span className="text-[10px] font-black text-savvy-slate-300">{String(index + 1).padStart(2, '0')}</span>
       </td>
@@ -62,6 +62,7 @@ function StudentRow({ student, index, onEdit, onArchive }: StudentRowProps) {
       <td className="py-3.5 px-6">
         <div className="flex items-center justify-center gap-1.5">
           <button
+            data-cy="edit-btn"
             onClick={() => onEdit(student)}
             className="p-2 rounded-lg bg-white border border-savvy-slate-100 text-savvy-slate-400 hover:bg-savvy-blue hover:text-white hover:border-savvy-blue transition-all duration-200"
             title="Edit"
@@ -69,6 +70,7 @@ function StudentRow({ student, index, onEdit, onArchive }: StudentRowProps) {
             <Edit3 className="h-3.5 w-3.5" />
           </button>
           <button
+            data-cy="archive-btn"
             onClick={() => onArchive(student)}
             className="p-2 rounded-lg bg-white border border-savvy-slate-100 text-savvy-slate-400 hover:bg-rose-500 hover:text-white hover:border-rose-500 transition-all duration-200"
             title="Archive"

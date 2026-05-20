@@ -1,0 +1,115 @@
+/// <reference types="cypress" />
+import { addMatchImageSnapshotCommand } from 'cypress-image-snapshot/command';
+
+addMatchImageSnapshotCommand({
+  failureThreshold: 0.05,
+  failureThresholdType: 'percent',
+  customSnapshotsDir: 'cypress/snapshots',
+  capture: 'viewport',
+});
+
+// ─────────────────────────────────────────────────────────────────
+// CUSTOM COMMAND 1: loginAsAdmin
+// Uses cy.session() for token-based auth persistence.
+// This is the Captcha Bypass / Token-Based Auth implementation.
+// cy.session() caches the authenticated browser state (cookies +
+// localStorage) and restores it in future tests without re-running
+// the full login flow — exactly like token-based auth bypass.
+// ─────────────────────────────────────────────────────────────────
+Cypress.Commands.add('loginAsAdmin', () => {
+  const email = Cypress.env('adminEmail');
+  const password = Cypress.env('adminPassword');
+
+  cy.session(
+    `admin-${email}`,
+    () => {
+      cy.visit('/login');
+      cy.get('input[type="email"]', { timeout: 15000 })
+        .should('be.visible')
+        .type(email, { delay: 50 });
+      cy.get('input[type="password"]')
+        .should('be.visible')
+        .type(password, { delay: 50 });
+      cy.contains('button', 'Sign In to Portal').click();
+      cy.url({ timeout: 20000 }).should('include', '/dashboard');
+      // Verify auth token is stored in localStorage by Firebase
+      cy.window().then((win) => {
+        const keys = Object.keys(win.localStorage);
+        const firebaseKey = keys.find(k => k.includes('firebase'));
+        expect(firebaseKey).to.exist;
+      });
+    },
+    {
+      cacheAcrossSpecs: true,
+      validate: () => {
+        cy.visit('/dashboard');
+        cy.url({ timeout: 15000 }).should('include', '/dashboard');
+      },
+    }
+  );
+});
+
+// ─────────────────────────────────────────────────────────────────
+// CUSTOM COMMAND 2: navigateTo
+// Ensures auth then goes to a page
+// ─────────────────────────────────────────────────────────────────
+Cypress.Commands.add('navigateTo', (path: string) => {
+  cy.loginAsAdmin();
+  cy.visit(path);
+  cy.url({ timeout: 15000 }).should('include', path);
+});
+
+// ─────────────────────────────────────────────────────────────────
+// CUSTOM COMMAND 3: verifyPageLoaded
+// Checks document ready + main content visible
+// ─────────────────────────────────────────────────────────────────
+Cypress.Commands.add('verifyPageLoaded', (expectedText: string) => {
+  cy.document().its('readyState').should('eq', 'complete');
+  cy.contains(expectedText, { timeout: 15000 }).should('be.visible');
+});
+
+// ─────────────────────────────────────────────────────────────────
+// CUSTOM COMMAND 4: clickSidebarLink
+// Reliably clicks a sidebar nav item by its text
+// ─────────────────────────────────────────────────────────────────
+Cypress.Commands.add('clickSidebarLink', (linkText: string) => {
+  cy.get('aside, nav[class*="sidebar"], div[class*="sidebar"]')
+    .first()
+    .contains(linkText)
+    .click();
+});
+
+// ─────────────────────────────────────────────────────────────────
+// CUSTOM COMMAND 5: searchStudents
+// Types in the search box and waits for debounce
+// ─────────────────────────────────────────────────────────────────
+Cypress.Commands.add('searchStudents', (keyword: string) => {
+  cy.get('input[placeholder*="Search"], input[placeholder*="search"]')
+    .first()
+    .clear()
+    .type(keyword, { delay: 80 });
+  cy.wait(500); // wait for debounce
+});
+
+// ─────────────────────────────────────────────────────────────────
+// CUSTOM COMMAND 6: checkToastMessage
+// Verifies a toast notification appears with given text
+// ─────────────────────────────────────────────────────────────────
+Cypress.Commands.add('checkToastMessage', (message: string) => {
+  cy.contains(message, { timeout: 8000 }).should('be.visible');
+});
+
+// Type declarations
+declare global {
+  namespace Cypress {
+    interface Chainable {
+      loginAsAdmin(): Chainable<void>;
+      navigateTo(path: string): Chainable<void>;
+      verifyPageLoaded(text: string): Chainable<void>;
+      clickSidebarLink(text: string): Chainable<void>;
+      searchStudents(keyword: string): Chainable<void>;
+      checkToastMessage(message: string): Chainable<void>;
+      matchImageSnapshot(name?: string): Chainable<void>;
+    }
+  }
+}

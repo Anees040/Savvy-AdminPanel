@@ -1,0 +1,13 @@
+{
+  "newStudent": {
+    "name": "Cypress Test Student",
+    "contact": "03001234599",
+    "guardianName": "Cypress Guardian",
+    "gender": "Male",
+    "feesStatus": "paid",
+    "notes": "Added by Cypress automation test"
+  },
+  "searchKeywords": ["Ahmed", "Fatima", "Grade", "S-", "Khan"],
+  "feesFilters": ["paid", "unpaid"],
+  "genderOptions": ["Male", "Female"]
+}

@@ -149,8 +149,9 @@ export default function AddStudentModal({ isOpen, onClose, classes, students = [
       maxWidth="max-w-xl"
       footer={
         <>
-          <Button variant="secondary" onClick={onClose} disabled={saving} className="rounded-xl px-6">Cancel</Button>
+          <Button variant="secondary" data-cy="modal-cancel-btn" onClick={onClose} disabled={saving} className="rounded-xl px-6">Cancel</Button>
           <Button
+            data-cy="modal-save-btn"
             variant="primary"
             onClick={handleSubmit}
             loading={saving}
@@ -164,17 +165,17 @@ export default function AddStudentModal({ isOpen, onClose, classes, students = [
       <div className="space-y-5">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Input label="Student ID" value={form.studentId} onChange={(e) => set('studentId', e.target.value)} error={errors.studentId} />
-          <Input label="Full Name *" value={form.name} onChange={(e) => set('name', e.target.value)} error={errors.name} />
+          <Input data-cy="modal-student-name" label="Full Name *" value={form.name} onChange={(e) => set('name', e.target.value)} error={errors.name} />
         </div>
         
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <Input label="Guardian Name *" value={form.guardianName} onChange={(e) => set('guardianName', e.target.value)} error={errors.guardianName} />
-          <Input label="Contact Number *" value={form.contact} onChange={(e) => set('contact', e.target.value)} error={errors.contact} placeholder="03001234567" />
+          <Input data-cy="modal-student-guardian" label="Guardian Name *" value={form.guardianName} onChange={(e) => set('guardianName', e.target.value)} error={errors.guardianName} />
+          <Input data-cy="modal-student-contact" label="Contact Number *" value={form.contact} onChange={(e) => set('contact', e.target.value)} error={errors.contact} placeholder="03001234567" />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <Select label="Gender *" value={form.gender} onChange={(e) => set('gender', e.target.value)} options={genderOptions} error={errors.gender} />
-          <Select label="Class *" value={form.className} onChange={(e) => set('className', e.target.value)} options={classOptions} error={errors.className} />
+          <Select data-cy="modal-student-gender" label="Gender *" value={form.gender} onChange={(e) => set('gender', e.target.value)} options={genderOptions} error={errors.gender} />
+          <Select data-cy="modal-student-class" label="Class *" value={form.className} onChange={(e) => set('className', e.target.value)} options={classOptions} error={errors.className} />
         </div>
 
         <div>
@@ -183,6 +184,7 @@ export default function AddStudentModal({ isOpen, onClose, classes, students = [
             {['paid', 'unpaid'].map((status) => (
               <label 
                 key={status}
+                data-cy={`modal-fees-${status}`}
                 className={`flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-xl border-2 cursor-pointer transition-all ${
                   form.feesStatus === status 
                   ? (status === 'paid' ? 'border-savvy-green bg-savvy-green/5 text-savvy-green' : 'border-rose-500 bg-rose-50 text-rose-600') 
@@ -222,6 +224,18 @@ export default function AddStudentModal({ isOpen, onClose, classes, students = [
             />
           </div>
         )}
+
+        <div className="space-y-1.5">
+          <label className="block text-[10px] font-black text-savvy-slate-400 uppercase tracking-widest">Notes (Optional)</label>
+          <textarea
+            data-cy="modal-student-notes"
+            value={form.notes || ''}
+            onChange={(e) => set('notes', e.target.value)}
+            rows={2}
+            placeholder="Additional notes about the student..."
+            className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-800 focus:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-100 focus:border-indigo-400 focus:border-transparent transition-all resize-none"
+          />
+        </div>
       </div>
     </Modal>
   );

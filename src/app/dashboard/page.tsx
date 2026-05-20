@@ -53,34 +53,42 @@ export default function DashboardPage() {
 
       {/* Stats Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatsCard
-          title="Total Students"
-          value={stats.activeStudents}
-          icon={Users}
-          color="indigo"
-          loading={showSkeleton}
-        />
-        <StatsCard
-          title="Fees Cleared"
-          value={stats.paidStudents}
-          icon={CheckCircle}
-          color="green"
-          loading={showSkeleton}
-        />
-        <StatsCard
-          title="Pending Fees"
-          value={stats.unpaidStudents}
-          icon={AlertCircle}
-          color="rose"
-          loading={showSkeleton}
-        />
-        <StatsCard
-          title="Active Classes"
-          value={stats.totalClasses}
-          icon={BookOpen}
-          color="yellow"
-          loading={showSkeleton}
-        />
+        <div data-cy="stat-total">
+          <StatsCard
+            title="Total Students"
+            value={stats.activeStudents}
+            icon={Users}
+            color="indigo"
+            loading={showSkeleton}
+          />
+        </div>
+        <div data-cy="stat-paid">
+          <StatsCard
+            title="Fees Cleared"
+            value={stats.paidStudents}
+            icon={CheckCircle}
+            color="green"
+            loading={showSkeleton}
+          />
+        </div>
+        <div data-cy="stat-unpaid">
+          <StatsCard
+            title="Pending Fees"
+            value={stats.unpaidStudents}
+            icon={AlertCircle}
+            color="rose"
+            loading={showSkeleton}
+          />
+        </div>
+        <div data-cy="stat-classes">
+          <StatsCard
+            title="Active Classes"
+            value={stats.totalClasses}
+            icon={BookOpen}
+            color="yellow"
+            loading={showSkeleton}
+          />
+        </div>
       </div>
 
       {/* Main Content Grid */}
@@ -96,7 +104,9 @@ export default function DashboardPage() {
         </div>
 
         <div className="space-y-6">
-          <RecentStudentsTable students={students} loading={showSkeleton} />
+          <div data-cy="recent-students-table">
+            <RecentStudentsTable students={students} loading={showSkeleton} />
+          </div>
         </div>
       </div>
 

@@ -80,6 +80,7 @@ export default function StudentsPage() {
         </div>
         <Button 
           variant="primary" 
+          data-cy="add-student-btn"
           onClick={() => setShowAddModal(true)}
           className="bg-savvy-blue hover:bg-savvy-blue-dark text-white font-bold py-3.5 px-8 rounded-2xl shadow-xl shadow-savvy-blue/20 transition-all hover:-translate-y-1 active:scale-95 flex items-center gap-2"
         >
@@ -111,7 +112,7 @@ export default function StudentsPage() {
       </div>
 
       {/* Table Section */}
-      <div className="bg-white rounded-[2rem] border border-savvy-slate-100 shadow-xl shadow-savvy-slate-200/50 overflow-hidden">
+      <div data-cy="students-table" className="bg-white rounded-[2rem] border border-savvy-slate-100 shadow-xl shadow-savvy-slate-200/50 overflow-hidden">
         <StudentTable
           students={filtered}
           loading={loading && students.length === 0}

@@ -65,6 +65,7 @@ export default function AddClassModal({ isOpen, onClose, existingNames }: AddCla
           <Button variant="secondary" onClick={onClose} disabled={saving} className="rounded-xl">Cancel</Button>
           <Button 
             variant="primary" 
+            data-cy="save-class-btn"
             onClick={handleSubmit} 
             loading={saving}
             className="bg-savvy-blue hover:bg-savvy-blue-dark font-black rounded-xl px-8"
@@ -76,6 +77,7 @@ export default function AddClassModal({ isOpen, onClose, existingNames }: AddCla
     >
       <div className="space-y-4">
         <Input
+          data-cy="class-name-input"
           label="Class Name *"
           value={className}
           onChange={(e) => { setClassName(e.target.value); setError(''); }}
@@ -83,6 +85,7 @@ export default function AddClassModal({ isOpen, onClose, existingNames }: AddCla
           error={error}
         />
         <Input
+          data-cy="class-section-input"
           label="Section / Stream (Optional)"
           value={section}
           onChange={(e) => setSection(e.target.value)}

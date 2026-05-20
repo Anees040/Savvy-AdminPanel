@@ -12,16 +12,18 @@ import {
   Settings, 
   LogOut,
   ChevronRight,
-  X
+  X,
+  FileText
 } from 'lucide-react';
 import { logoutAdmin } from '@/lib/auth';
 
 const menuItems = [
-  { icon: LayoutDashboard, label: 'Dashboard', href: '/dashboard' },
-  { icon: Users, label: 'Students', href: '/students' },
-  { icon: BookOpen, label: 'Classes', href: '/classes' },
-  { icon: CreditCard, label: 'Fees Control', href: '/fees' },
-  { icon: Settings, label: 'Settings', href: '/settings' },
+  { icon: LayoutDashboard, label: 'Dashboard', href: '/dashboard', cy: 'nav-dashboard' },
+  { icon: Users, label: 'Students', href: '/students', cy: 'nav-students' },
+  { icon: BookOpen, label: 'Classes', href: '/classes', cy: 'nav-classes' },
+  { icon: CreditCard, label: 'Fees Control', href: '/fees', cy: 'nav-fees' },
+  { icon: FileText, label: 'Reports', href: '/reports', cy: 'nav-reports' },
+  { icon: Settings, label: 'Settings', href: '/settings', cy: 'nav-settings' },
 ];
 
 interface SidebarProps {
@@ -81,6 +83,7 @@ function Sidebar({ isOpen, onClose }: SidebarProps) {
                 href={item.href}
                 onClick={onClose}
                 prefetch={true}
+                data-cy={item.cy}
                 className={`flex items-center justify-between px-4 py-3.5 rounded-2xl transition-all duration-300 group relative overflow-hidden ${
                   isActive 
                     ? 'bg-savvy-yellow text-savvy-blue font-black shadow-lg shadow-savvy-yellow/10' 
@@ -105,6 +108,7 @@ function Sidebar({ isOpen, onClose }: SidebarProps) {
         {/* Bottom Actions */}
         <div className="p-3 mt-auto border-t border-white/5 bg-white/2">
           <button
+            data-cy="nav-signout"
             onClick={() => logoutAdmin()}
             className="w-full flex items-center gap-3 px-4 py-4 text-rose-300 font-bold hover:bg-rose-500/10 rounded-xl transition-all group"
           >
