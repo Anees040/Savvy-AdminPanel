@@ -73,24 +73,31 @@ describe('TC-01 to TC-06 | Login Page — Authentication Tests', () => {
     });
   });
 
-  // ── TC-04: Data-Driven — inline array of invalid emails ─────
-  // Demonstrates data-driven testing with array/objects in test file
-  it('TC-04: Data-driven — inline array of bad credentials', () => {
-    const badCredentials = [
-      { email: 'nobody@nowhere.com', password: 'pass1234' },
-      { email: 'test@test.com',      password: 'abc12345' },
-    ];
+  // ── TC-04: Data-Driven — CSV integration (via papaparse plugin) ──
+  it('TC-04: Data-driven — iterate multiple invalid logins via CSV', () => {
+    // Read the CSV file directly from fixtures using cy.readFile
+    cy.readFile('cypress/fixtures/credentials.csv').then((csvText) => {
+      // Parse the CSV using the papaparse plugin
+      const Papa = require('papaparse');
+      const parsed = Papa.parse(csvText, { header: true, skipEmptyLines: true });
+      
+      const credentials = parsed.data as Array<{ email: string, password: string }>;
+      
+      // Iterate over the multiple datasets from the CSV
+      credentials.forEach((cred, index) => {
+        cy.log(`Testing CSV Dataset #${index + 1}: ${cred.email}`);
+        
+        cy.get('[data-cy="login-email"]').clear().type(cred.email, { delay: 40 });
+        cy.get('[data-cy="login-password"]').clear().type(cred.password, { delay: 40 });
+        cy.get('[data-cy="login-submit"]').click();
 
-    // Test first bad credential (avoid multiple full page reloads)
-    const cred = badCredentials[0];
-    cy.get('[data-cy="login-email"]').type(cred.email, { delay: 40 });
-    cy.get('[data-cy="login-password"]').type(cred.password, { delay: 40 });
-    cy.get('[data-cy="login-submit"]').click();
-
-    // Should not redirect to dashboard
-    cy.wait(5000);
-    cy.url().should('include', '/login');
-    cy.log('✅ TC-04 PASSED: Invalid credentials kept user on login');
+        // Should not redirect to dashboard, error should appear
+        cy.get('[data-cy="login-error"]', { timeout: 10000 }).should('be.visible');
+        cy.url().should('include', '/login');
+      });
+      
+      cy.log('✅ TC-04 PASSED: CSV Data-Driven testing completed for all datasets');
+    });
   });
 
   // ── TC-05: Empty form submission validation ──────────────────

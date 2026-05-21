@@ -35,20 +35,23 @@ describe('TC-15 to TC-20 | Students Page — CRUD and Filters', () => {
     cy.log('✅ TC-15 PASSED: Students page fully loaded');
   });
 
-  // ── TC-16: Data-Driven Search from fixture ───────────────────
-  it('TC-16: Data-driven search with multiple keywords from fixture', () => {
-    cy.fixture('students').then((data) => {
-      // Test each search keyword from fixture
-      data.searchKeywords.forEach((keyword: string) => {
-        cy.searchStudents(keyword);
-        // Table should exist regardless of results
-        cy.get('[data-cy="students-table"]').should('exist');
-        cy.log(`  ✓ Search for "${keyword}" completed`);
-        cy.get('[data-cy="student-search"]').clear();
-        cy.wait(300);
-      });
+  // ── TC-16: Data-Driven Search from inline array ───────────────
+  // Fulfills requirement: Arrays/objects in the test file
+  it('TC-16: Data-driven search with multiple keywords from inline array', () => {
+    // Array of search datasets
+    const searchKeywords = ['Ali', 'Grade 10', '0300'];
+    
+    // Iterate through the array (data-driven testing)
+    searchKeywords.forEach((keyword) => {
+      cy.log(`Data-driven search iteration for: ${keyword}`);
+      cy.searchStudents(keyword);
+      // Table should exist regardless of results
+      cy.get('[data-cy="students-table"]').should('exist');
+      cy.log(`  ✓ Search for "${keyword}" completed`);
+      cy.get('[data-cy="student-search"]').clear();
+      cy.wait(300);
     });
-    cy.log('✅ TC-16 PASSED: Data-driven search with 5 keywords');
+    cy.log('✅ TC-16 PASSED: Data-driven search with inline array');
   });
 
   // ── TC-17: Filter by fees status ─────────────────────────────
