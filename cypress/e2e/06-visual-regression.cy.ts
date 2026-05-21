@@ -1,6 +1,9 @@
 /// <reference types="cypress" />
 
 describe('TC-26 to TC-29 | Visual Regression Testing', () => {
+  beforeEach(() => {
+    cy.viewport(1280, 800);
+  });
 
   // ── TC-26: Login page visual baseline ────────────────────────
   it('TC-26: Login page visual snapshot matches baseline', () => {
