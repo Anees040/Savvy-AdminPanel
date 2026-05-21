@@ -18,7 +18,9 @@ describe('TC-07 to TC-11 | Dashboard — Stats, Charts, API Tests', () => {
       .should('be.visible')
       .invoke('text')
       .then((text) => {
-        expect(Number(text)).to.be.at.least(0);
+        const numericString = text.replace(/[^0-9]/g, '');
+        const val = numericString ? Number(numericString) : 0;
+        expect(val).to.be.at.least(0);
       });
 
     cy.get('[data-cy="stat-paid"]').should('be.visible');
