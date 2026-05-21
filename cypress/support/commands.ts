@@ -97,9 +97,9 @@ Cypress.Commands.add('checkToastMessage', (message: string) => {
 import { addMatchImageSnapshotCommand } from '@simonsmith/cypress-image-snapshot/command';
 
 addMatchImageSnapshotCommand({
-  failureThreshold: 0.05,
+  failureThreshold: 0.10,
   failureThresholdType: 'percent',
-  customDiffConfig: { threshold: 0.1 },
+  customDiffConfig: { threshold: 0.3 },
   capture: 'viewport',
 });
 

@@ -4,7 +4,7 @@
     "lib": ["ES2020", "dom"],
     "types": ["cypress", "node", "@simonsmith/cypress-image-snapshot"],
     "esModuleInterop": true,
-    "moduleResolution": "node",
+    
     "skipLibCheck": true,
     "strict": false
   },
