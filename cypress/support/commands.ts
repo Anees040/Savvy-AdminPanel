@@ -88,18 +88,23 @@ Cypress.Commands.add('checkToastMessage', (message: string) => {
 
 // ─────────────────────────────────────────────────────────────────
 // CUSTOM COMMAND 7: matchImageSnapshot
-// Visual regression using cy.screenshot() with a named snapshot.
-// On first run creates a baseline; on subsequent runs takes a
-// screenshot that can be compared visually.
+// Visual regression using @simonsmith/cypress-image-snapshot plugin.
+// On first run creates a baseline image in cypress/snapshots/;
+// on subsequent runs compares the new screenshot against the baseline.
+// If pixels differ beyond the threshold, the test fails and a
+// diff image is saved so you can see exactly what changed.
 // ─────────────────────────────────────────────────────────────────
-Cypress.Commands.add('matchImageSnapshot', (name?: string) => {
-  cy.screenshot(name || 'snapshot', {
-    capture: 'viewport',
-    overwrite: false,
-  });
+import { addMatchImageSnapshotCommand } from '@simonsmith/cypress-image-snapshot/command';
+
+addMatchImageSnapshotCommand({
+  failureThreshold: 0.05,
+  failureThresholdType: 'percent',
+  customDiffConfig: { threshold: 0.1 },
+  capture: 'viewport',
 });
 
-// Type declarations
+// Type declarations for our custom commands
+// (matchImageSnapshot types come from the plugin itself)
 declare global {
   namespace Cypress {
     interface Chainable {
@@ -109,7 +114,7 @@ declare global {
       clickSidebarLink(text: string): Chainable<void>;
       searchStudents(keyword: string): Chainable<void>;
       checkToastMessage(message: string): Chainable<void>;
-      matchImageSnapshot(name?: string): Chainable<void>;
     }
   }
 }
+
