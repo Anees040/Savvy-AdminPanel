@@ -126,10 +126,10 @@ export default function LoginPage() {
                 data-cy="login-submit"
                 type="submit"
                 disabled={loading}
-                className="w-full flex items-center justify-center gap-2 rounded-xl bg-savvy-blue px-4 py-4 text-white font-bold hover:bg-savvy-blue-dark shadow-lg shadow-blue-900/10 active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed group mt-2"
+                className="w-full flex items-center justify-center gap-5 rounded-xl bg-savvy-blue px-10 py-4 text-white font-bold hover:bg-savvy-blue-dark shadow-lg shadow-blue-900/10 active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed group mt-2"
               >
                 {loading ? (
-                  <Loader2 className="h-5 w-5 animate-spin" />
+                  <Loader2 className="h-10 w-10 animate-spin" />
                 ) : (
                   <>
                     <span className="text-sm">Sign In to Portal</span>
